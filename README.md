@@ -4,7 +4,11 @@ Web hecha con Express y EJS (express-generator) que muestra el mismo contenido (
 
 ## Cómo arrancar el proyecto
 
+Requisitos: Node.js y npm instalados.
+
 ```bash
+git clone https://github.com/OmarTagnaout/practica-bootstrap-tailwind.git
+cd practica-bootstrap-tailwind
 npm install
 npm start
 ```
