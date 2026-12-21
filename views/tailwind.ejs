@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= cabecera.nombre %> · Tailwind</title>
+  <!-- Tailwind v4 por CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<!-- Mismo fondo y color de texto que Bootstrap (bg-light y body) -->
+<body class="bg-[#f8f9fa] text-[#212529] flex flex-col min-h-screen">
+
+  <!-- HEADER: mismo verde que bg-success de Bootstrap (#198754) -->
+  <header class="bg-[#198754] text-white py-6">
+    <!-- Imita el .container de Bootstrap. Puntos de corte en rem (como los de Tailwind) para que se ordenen bien:
+         36rem = 576px, 48rem (md) = 768px, 62rem = 992px, 75rem = 1200px, 87.5rem = 1400px -->
+    <div class="mx-auto px-3 min-[36rem]:max-w-[540px] md:max-w-[720px] min-[62rem]:max-w-[960px] min-[75rem]:max-w-[1140px] min-[87.5rem]:max-w-[1320px] flex items-center gap-4">
+      <img src="<%= cabecera.logo %>" alt="Logo de <%= cabecera.nombre %>" class="w-20 h-20 rounded-full">
+      <div>
+        <h1 class="text-[2rem] font-medium leading-tight mb-1"><%= cabecera.nombre %></h1>
+        <p><%= cabecera.slogan %></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- LISTADO DE TARJETAS: 1 columna en móvil, 2 en tablet (md, 768px), 3 en escritorio (62rem = 992px, como lg de Bootstrap) -->
+  <main class="grow py-12 w-full mx-auto px-3 min-[36rem]:max-w-[540px] md:max-w-[720px] min-[62rem]:max-w-[960px] min-[75rem]:max-w-[1140px] min-[87.5rem]:max-w-[1320px]">
+    <div class="grid grid-cols-1 md:grid-cols-2 min-[62rem]:grid-cols-3 gap-6">
+      <% tarjetas.forEach(tarjeta => { %>
+        <article class="bg-white border border-black/15 rounded-md shadow-sm overflow-hidden h-full">
+          <img src="<%= tarjeta.imagen %>" alt="<%= tarjeta.titulo %>" class="w-full">
+          <div class="p-4">
+            <span class="inline-block bg-[#198754] text-white text-xs font-bold px-2 py-1 rounded-md mb-2"><%= tarjeta.etiqueta %></span>
+            <h2 class="text-xl font-medium leading-tight mb-2"><%= tarjeta.titulo %></h2>
+            <p class="text-[#6c757d]"><%= tarjeta.descripcion %></p>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </main>
+
+  <!-- FOOTER: mismo gris oscuro que bg-dark de Bootstrap (#212529) -->
+  <footer class="bg-[#212529] text-white text-center py-4">
+    <p>© 2026 <%= cabecera.nombre %></p>
+  </footer>
+
+</body>
+</html>
